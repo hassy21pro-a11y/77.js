@@ -28,5 +28,547 @@ document.getElementById("output").innerHTML = output;
 
     </script>
 
+    
+    
+<script>
+
+let correctPassword = "12345";
+
+let password;
+
+do {
+
+    password = prompt("Enter your password:");
+
+} while (password !== correctPassword);
+
+document.getElementById("result").innerHTML =
+    "Correct Password! Access Granted.";
+
+
+    
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Placing Scripts</title>
+</head>
+<body>
+
+    <h1>Welcome to JavaScript</h1>
+
+    <p>Learning External JavaScript Files.</p>
+
+    <script></script>
+
+<script>
+
+console.log("Welcome! JavaScript is successfully connected.");
+
+</script>
+
+
+</body>
+</html>
+
+    
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Link Events</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        a {
+            color: #38bdf8;
+            font-size: 22px;
+        }
+
+        #message {
+            color: #4ade80;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Link Event</h1>
+
+    <a href="https://www.google.com" id="myLink">
+        Click Here
+    </a>
+
+    <p id="message"></p>
+
+    <script>
+        
+let link = document.getElementById("myLink");
+
+link.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("message").innerHTML =
+        "You clicked the link! Navigation has been stopped.";
+
+});
+
+    </script>
+
+</body>
+</html>
+
+
+ <script>
+     
+let box = document.getElementById("myBox");
+
+box.addEventListener("mouseover", function() {
+
+    box.style.backgroundColor = "green";
+
+});
+
+box.addEventListener("mouseout", function() {
+
+    box.style.backgroundColor = "lightblue";
+
+});
+
+ </script>   
+
+
+    <script>
+
+let input = document.getElementById("myInput");
+let output = document.getElementById("output");
+
+input.addEventListener("input", function() {
+    output.innerHTML = input.value;
+});
+
+        
+    </script>
+
+<script>
+
+let input = document.getElementById("myInput");
+let error = document.getElementById("error");
+
+input.addEventListener("focus", function() {
+    input.style.border = "2px solid green";
+});
+
+input.addEventListener("blur", function() {
+
+    if (input.value.trim() === "") {
+        error.innerHTML = "This field is required!";
+        input.style.border = "2px solid red";
+    } else {
+        error.innerHTML = "";
+        input.style.border = "2px solid green";
+    }
+
+});
+
+
+    
+</script>
+
+<script>
+    
+function submitForm() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    console.log("Name: " + name);
+    console.log("Email: " + email);
+    console.log("Password: " + password);
+
+}
+
+</script>
+
+<script>
+    
+function updateProfile() {
+
+    let nameInput = document.getElementById("name");
+
+    nameInput.value = "Muhammad";
+
+}
+
+</script>
+
+<script>
+    
+let nameInput = document.getElementById("name");
+let emailInput = document.getElementById("email");
+let passwordInput = document.getElementById("password");
+
+let preview = document.getElementById("preview");
+let message = document.getElementById("message");
+let summary = document.getElementById("summary");
+
+// Live Name Preview
+
+nameInput.addEventListener("input", function() {
+    preview.innerHTML = "Your Name: " + nameInput.value;
+});
+
+// Focus Events
+
+let fields = [nameInput, emailInput, passwordInput];
+
+fields.forEach(function(field) {
+
+    field.addEventListener("focus", function() {
+        field.style.border = "2px solid green";
+    });
+
+    field.addEventListener("blur", function() {
+
+        if (field.value.trim() === "") {
+            field.style.border = "2px solid red";
+        } else {
+            field.style.border = "2px solid green";
+        }
+
+    });
+
+});
+
+// Submit Form
+
+function submitForm() {
+
+    let name = nameInput.value.trim();
+    let email = emailInput.value.trim();
+    let password = passwordInput.value;
+
+    if (name === "" || email === "" || password === "") {
+        message.innerHTML = "Please fill all fields!";
+        return;
+    }
+
+    message.innerHTML = "Registration Successful!";
+
+    summary.innerHTML =
+        "Name: " + name + "<br>" +
+        "Email: " + email;
+
+}
+
+// Reset Form
+
+function resetForm() {
+
+    nameInput.value = "";
+    emailInput.value = "";
+    passwordInput.value = "";
+
+    preview.innerHTML = "";
+    message.innerHTML = "";
+    summary.innerHTML = "";
+
+    fields.forEach(function(field) {
+        field.style.border = "";
+    });
+
+}
+
+</script>
+    
+    <script>
+
+let paragraph = document.getElementById("myPara");
+let button = document.getElementById("myButton");
+
+button.addEventListener("click", function() {
+    let oldText = paragraph.textContent;
+
+    console.log("Old Text: " + oldText);
+
+    paragraph.textContent = "This is the updated paragraph!";
+});
+        
+    </script>
+
+<script>
+    
+let paragraphs = document.getElementsByTagName("p");
+
+console.log("Total Paragraphs: " + paragraphs.length);
+
+for (let i = 0; i < paragraphs.length; i++) {
+    console.log(paragraphs[i].textContent);
+}
+
+let specificPara = document.getElementById("para2");
+
+specificPara.textContent = "This paragraph has been updated!";
+
+</script>
+
+<script>
+
+let heading = document.getElementById("heading");
+
+console.log("Heading Text: " + heading.textContent);
+
+let paragraphs = document.getElementsByTagName("p");
+
+console.log("Number of Paragraphs: " + paragraphs.length);
+
+for (let i = 0; i < paragraphs.length; i++) {
+    console.log("Paragraph " + (i + 1) + ": " + paragraphs[i].textContent);
+}
+
+    
+</script>
+
+
+<script>
+    
+let parent = document.getElementById("parent");
+
+let children = parent.children;
+
+console.log("Total Children: " + children.length);
+
+for (let i = 0; i < children.length; i++) {
+    console.log("Child " + (i + 1) + ": " + children[i].textContent);
+}
+
+</script>
+
+
+<script>
+  
+let item = document.getElementById("item2");
+
+let previous = item.previousElementSibling;
+let next = item.nextElementSibling;
+
+if (previous !== null) {
+    console.log("Previous Sibling: " + previous.textContent);
+}
+
+if (next !== null) {
+    console.log("Next Sibling: " + next.textContent);
+}
+  
+</script>
+
+ <script>
+     
+let questions = document.querySelectorAll(".question");
+
+questions.forEach(function(question) {
+
+    question.addEventListener("click", function() {
+
+        let parent = question.parentElement;
+        let answer = question.nextElementSibling;
+
+        if (answer.style.display === "block") {
+            answer.style.display = "none";
+        } else {
+            answer.style.display = "block";
+        }
+
+        console.log("FAQ Parent:", parent);
+        console.log("Question:", question.textContent);
+        console.log("Answer:", answer.textContent);
+
+    });
+
+});
+
+ </script>   
+
+
+<script>
+    
+let paragraph = document.getElementById("myPara");
+
+let parent = paragraph.parentElement;
+
+let grandparent = parent.parentElement;
+
+console.log("Parent Element:", parent);
+console.log("Grandparent Element:", grandparent);
+
+</script>
+
+<script>
+    
+let button = document.getElementById("buyButton");
+
+button.addEventListener("click", function() {
+
+    let productCard = button.parentElement;
+
+    let title = productCard.querySelector(".title").textContent;
+
+    let price = productCard.querySelector(".price").textContent;
+
+    document.getElementById("result").innerHTML =
+        "Product: " + title + "<br>Price: " + price;
+
+});
+
+</script>
+
+
+<script>
+    
+let list = document.getElementById("myList");
+
+console.log("First Child:", list.firstChild);
+
+console.log("Last Child:", list.lastChild);
+
+console.log("All Child Nodes:", list.childNodes);
+
+console.log("First Element Child:", list.firstElementChild);
+
+console.log("Last Element Child:", list.lastElementChild);
+
+console.log("Total Child Nodes:", list.childNodes.length);
+
+</script>
+
+
+<script>
+    
+let selectedItem = document.getElementById("item2");
+
+selectedItem.style.backgroundColor = "green";
+
+let previous = selectedItem.previousElementSibling;
+
+let next = selectedItem.nextElementSibling;
+
+console.log("Previous Sibling:", previous);
+
+console.log("Next Sibling:", next);
+
+let siblings = selectedItem.parentElement.children;
+
+for (let i = 0; i < siblings.length; i++) {
+
+    if (siblings[i] !== selectedItem) {
+        console.log("Sibling:", siblings[i].textContent);
+    }
+
+}
+
+</script>
+
+
+<script>
+    
+let parent = document.getElementById("parent");
+
+let child = document.getElementById("child");
+
+let sibling = document.getElementById("sibling");
+
+console.log("Parent:", parent.textContent);
+
+console.log("Child:", child.textContent);
+
+console.log("Sibling:", sibling.textContent);
+
+
+child.textContent = "Updated Child Element";
+
+sibling.textContent = "Updated Sibling Element";
+
+parent.style.backgroundColor = "lightblue";
+
+
+</script>
+
+
+<script>
+    
+let cart = [];
+
+let buttons = document.querySelectorAll(".addToCart");
+
+buttons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        // Finding Parent
+        let productCard = button.parentElement;
+
+        // Finding Children
+        let name = productCard.querySelector(".productName").textContent;
+
+        let price = productCard.querySelector(".productPrice").textContent;
+
+        // Finding Siblings
+        let siblings = productCard.parentElement.children;
+
+        console.log("Product Card:", productCard);
+
+        console.log("Product Name:", name);
+
+        console.log("Product Price:", price);
+
+        console.log("Product Siblings:", siblings);
+
+        // Add Product to Cart
+        cart.push({
+            name: name,
+            price: price
+        });
+
+        // Display Cart Summary
+        let summary = "Cart Summary:<br>";
+
+        let total = 0;
+
+        for (let i = 0; i < cart.length; i++) {
+
+            summary += cart[i].name + " - " +
+                cart[i].price + "<br>";
+
+            total += Number(
+                cart[i].price.replace(/[^0-9.]/g, "")
+            );
+
+        }
+
+        summary += "<br>Total: Rs. " + total;
+
+        document.getElementById("cartSummary").innerHTML =
+            summary;
+
+    });
+
+});
+
+</script>
+
+
 </body>
 </html>
