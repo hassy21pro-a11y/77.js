@@ -1,19 +1,537 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>While Loop</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete JavaScript Assignment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #38bdf8;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        section {
+            background: #1e293b;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 2px solid #475569;
+            border-radius: 6px;
+            background: #0f172a;
+            color: white;
+            outline: none;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        a {
+            color: #38bdf8;
+            font-size: 20px;
+        }
+
+        .result {
+            color: #4ade80;
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+
+        .box {
+            background: lightblue;
+            color: black;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .product {
+            background: #0f172a;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .answer {
+            display: none;
+            color: #4ade80;
+            padding: 12px;
+        }
+
+        .item {
+            padding: 12px;
+            margin: 5px 0;
+            background: #334155;
+            border-radius: 5px;
+        }
+
+        #message {
+            color: #4ade80;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Numbers from 1 to 20</h1>
+<div class="container">
 
-    <p id="output"></p>
+    <h1>Complete JavaScript Assignment</h1>
+    <p style="text-align:center;color:#94a3b8;">
+        JavaScript Loops | Events | DOM | Forms | Shopping Cart
+    </p>
 
-    <script>
+    
+
+    <section>
+        <h2>1. While Loop</h2>
+
+        <p>Numbers from 1 to 20:</p>
+
+        <p id="whileOutput" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>2. Do While Loop</h2>
+
+        <p>Click the button to enter the password.</p>
+
+        <button onclick="checkPassword()">Enter Password</button>
+
+        <p id="passwordResult" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>3. Placing JavaScript Scripts</h2>
+
+        <p>Welcome to JavaScript.</p>
+
+        <p>Open browser console to see the message.</p>
+    </section>
+
+
+
+
+    <section>
+        <h2>4. JavaScript Link Event</h2>
+
+        <a href="https://www.google.com" id="myLink">
+            Click Here
+        </a>
+
+        <p id="linkMessage" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>5. Mouseover and Mouseout Events</h2>
+
+        <div class="box" id="myBox">
+            Move Your Mouse Here
+        </div>
+    </section>
+
+
+    
+
+    <section>
+        <h2>6. Input Event</h2>
+
+        <input type="text" id="liveInput"
+               placeholder="Type something...">
+
+        <p>Live Output:</p>
+
+        <p id="liveOutput" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>7. Focus and Blur Events</h2>
+
+        <input type="text" id="focusInput"
+               placeholder="Enter your name">
+
+        <p id="focusError" class="result"></p>
+    </section>
+
+
+
+
+    <section>
+        <h2>8. Submit Form</h2>
+
+        <input type="text" id="basicName"
+               placeholder="Enter Name">
+
+        <input type="email" id="basicEmail"
+               placeholder="Enter Email">
+
+        <input type="password" id="basicPassword"
+               placeholder="Enter Password">
+
+        <button onclick="submitBasicForm()">Submit Form</button>
+
+        <p id="basicResult" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>9. Update Profile</h2>
+
+        <input type="text" id="profileName"
+               placeholder="Your Name">
+
+        <button onclick="updateProfile()">Update Profile</button>
+    </section>
+
+
+    
+
+    <section>
+        <h2>10. Registration Form</h2>
+
+        <input type="text" id="name"
+               placeholder="Enter Your Name">
+
+        <input type="email" id="email"
+               placeholder="Enter Your Email">
+
+        <input type="password" id="password"
+               placeholder="Enter Your Password">
+
+        <p id="preview" class="result"></p>
+
+        <button onclick="submitRegistration()">Register</button>
+
+        <button onclick="resetRegistration()">Reset</button>
+
+        <p id="registrationMessage" class="result"></p>
+
+        <p id="summary" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>11. Update Paragraph Text</h2>
+
+        <p id="myPara">
+            This is the original paragraph.
+        </p>
+
+        <button id="myButton">Update Paragraph</button>
+    </section>
+
+
+    
+
+    <section>
+        <h2>12. Get Elements By Tag Name</h2>
+
+        <p>First Paragraph</p>
+        <p id="para2">Second Paragraph</p>
+        <p>Third Paragraph</p>
+
+        <button onclick="readParagraphs()">Read Paragraphs</button>
+
+        <p id="paragraphResult" class="result"></p>
+    </section>
+
+
+
+    <section>
+        <h2>13. Get Element By ID</h2>
+
+        <h3 id="heading">JavaScript Heading</h3>
+
+        <p>First Paragraph</p>
+        <p>Second Paragraph</p>
+
+        <button onclick="readHeading()">Read Heading</button>
+
+        <p id="headingResult" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>14. Parent and Children</h2>
+
+        <div id="parent">
+            <div class="item">Child One</div>
+            <div class="item">Child Two</div>
+            <div class="item">Child Three</div>
+        </div>
+
+        <button onclick="readChildren()">Read Children</button>
+
+        <p id="childrenResult" class="result"></p>
+    </section>
+
+
+
+
+    <section>
+        <h2>15. Previous and Next Sibling</h2>
+
+        <div id="siblingList">
+            <div class="item">Item One</div>
+            <div class="item" id="item2">Item Two</div>
+            <div class="item">Item Three</div>
+        </div>
+
+        <button onclick="readSiblings()">Find Siblings</button>
+
+        <p id="siblingResult" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>16. FAQ Toggle</h2>
+
+        <div>
+            <button class="question">What is JavaScript?</button>
+
+            <p class="answer">
+                JavaScript is a programming language used to make websites interactive.
+            </p>
+        </div>
+
+        <div>
+            <button class="question">What is HTML?</button>
+
+            <p class="answer">
+                HTML is used to create the structure of web pages.
+            </p>
+        </div>
+
+        <div>
+            <button class="question">What is CSS?</button>
+
+            <p class="answer">
+                CSS is used to style web pages.
+            </p>
+        </div>
+    </section>
+
+
+
+
+    <section>
+        <h2>17. Parent Element</h2>
+
+        <div id="grandparent">
+            Grandparent Element
+
+            <div id="parentElement">
+                Parent Element
+
+                <p id="parentParagraph">
+                    Child Paragraph
+                </p>
+            </div>
+        </div>
+
+        <button onclick="readParent()">Find Parent</button>
+
+        <p id="parentResult" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>18. Product Card</h2>
+
+        <div class="product" id="buyProduct">
+
+            <h3 class="title">Gaming Mouse</h3>
+
+            <p class="price">Rs. 2500</p>
+
+            <button id="buyButton">Buy Now</button>
+
+        </div>
+
+        <p id="buyResult" class="result"></p>
+    </section>
+
+
+    
+
+    <section>
+        <h2>19. First Child and Last Child</h2>
+
+        <div id="myList">
+            <div class="item">Apple</div>
+            <div class="item">Banana</div>
+            <div class="item">Orange</div>
+        </div>
+
+        <button onclick="readList()">Read List</button>
+
+        <p id="listResult" class="result"></p>
+    </section>
+
+
+    <section>
+        <h2>20. Selected Item and Siblings</h2>
+
+        <div id="selectedList">
+            <div class="item">First Item</div>
+            <div class="item" id="selectedItem">Second Item</div>
+            <div class="item">Third Item</div>
+            <div class="item">Fourth Item</div>
+        </div>
+
+        <button onclick="showSelectedSiblings()">Show Siblings</button>
+
+        <p id="selectedResult" class="result"></p>
+    </section>
+
+
+
+
+    <section>
+        <h2>21. Parent, Child and Sibling</h2>
+
+        <div id="structureParent">
+
+            <div id="structureChild" class="item">
+                Child Element
+            </div>
+
+            <div id="structureSibling" class="item">
+                Sibling Element
+            </div>
+
+        </div>
+
+        <button onclick="updateStructure()">Update Elements</button>
+    </section>
+
+
+
+    <section>
+        <h2>22. JavaScript Shopping Cart</h2>
+
+        <div class="product">
+
+            <h3 class="productName">Keyboard</h3>
+
+            <p class="productPrice">Rs. 3000</p>
+
+            <button class="addToCart">Add To Cart</button>
+
+        </div>
+
+        <div class="product">
+
+            <h3 class="productName">Mouse</h3>
+
+            <p class="productPrice">Rs. 1500</p>
+
+            <button class="addToCart">Add To Cart</button>
+
+        </div>
+
+        <div class="product">
+
+            <h3 class="productName">Headphones</h3>
+
+            <p class="productPrice">Rs. 4500</p>
+
+            <button class="addToCart">Add To Cart</button>
+
+        </div>
+
+        <h3>Cart Summary</h3>
+
+        <div id="cartSummary" class="result">
+            Your cart is empty.
+        </div>
+
+    </section>
+
+    <footer>
+        Complete JavaScript Assignment | Learning Project
+    </footer>
+
+</div>
+
+
+
+
+<script>
+    
 
 let number = 1;
-
 let output = "";
 
 while (number <= 20) {
@@ -24,115 +542,56 @@ while (number <= 20) {
 
 }
 
-document.getElementById("output").innerHTML = output;
-
-    </script>
-
-    
-    
-<script>
-
-let correctPassword = "12345";
-
-let password;
-
-do {
-
-    password = prompt("Enter your password:");
-
-} while (password !== correctPassword);
-
-document.getElementById("result").innerHTML =
-    "Correct Password! Access Granted.";
+document.getElementById("whileOutput").innerHTML = output;
 
 
-    
-</script>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Placing Scripts</title>
-</head>
-<body>
 
-    <h1>Welcome to JavaScript</h1>
+function checkPassword() {
 
-    <p>Learning External JavaScript Files.</p>
+    let correctPassword = "12345";
+    let password;
 
-    <script></script>
+    do {
 
-<script>
+        password = prompt("Enter your password:");
+
+        if (password === null) {
+            document.getElementById("passwordResult").textContent =
+                "Password entry cancelled.";
+            return;
+        }
+
+        if (password !== correctPassword) {
+            alert("Incorrect Password! Try Again.");
+        }
+
+    } while (password !== correctPassword);
+
+    document.getElementById("passwordResult").textContent =
+        "Correct Password! Access Granted.";
+
+}
+
+
+
 
 console.log("Welcome! JavaScript is successfully connected.");
 
-</script>
 
-
-</body>
-</html>
-
-    
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Link Events</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background: #101827;
-            color: white;
-            text-align: center;
-            padding-top: 100px;
-        }
-
-        a {
-            color: #38bdf8;
-            font-size: 22px;
-        }
-
-        #message {
-            color: #4ade80;
-            margin-top: 25px;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>JavaScript Link Event</h1>
-
-    <a href="https://www.google.com" id="myLink">
-        Click Here
-    </a>
-
-    <p id="message"></p>
-
-    <script>
-        
 let link = document.getElementById("myLink");
 
 link.addEventListener("click", function(event) {
 
     event.preventDefault();
 
-    document.getElementById("message").innerHTML =
+    document.getElementById("linkMessage").textContent =
         "You clicked the link! Navigation has been stopped.";
 
 });
 
-    </script>
-
-</body>
-</html>
 
 
- <script>
-     
 let box = document.getElementById("myBox");
 
 box.addEventListener("mouseover", function() {
@@ -147,126 +606,161 @@ box.addEventListener("mouseout", function() {
 
 });
 
- </script>   
 
 
-    <script>
 
-let input = document.getElementById("myInput");
-let output = document.getElementById("output");
+let liveInput = document.getElementById("liveInput");
 
-input.addEventListener("input", function() {
-    output.innerHTML = input.value;
+let liveOutput = document.getElementById("liveOutput");
+
+liveInput.addEventListener("input", function() {
+
+    liveOutput.textContent = liveInput.value;
+
 });
 
-        
-    </script>
 
-<script>
 
-let input = document.getElementById("myInput");
-let error = document.getElementById("error");
+let focusInput = document.getElementById("focusInput");
 
-input.addEventListener("focus", function() {
-    input.style.border = "2px solid green";
+let focusError = document.getElementById("focusError");
+
+focusInput.addEventListener("focus", function() {
+
+    focusInput.style.border = "2px solid green";
+
 });
 
-input.addEventListener("blur", function() {
+focusInput.addEventListener("blur", function() {
 
-    if (input.value.trim() === "") {
-        error.innerHTML = "This field is required!";
-        input.style.border = "2px solid red";
+    if (focusInput.value.trim() === "") {
+
+        focusError.textContent = "This field is required!";
+
+        focusInput.style.border = "2px solid red";
+
     } else {
-        error.innerHTML = "";
-        input.style.border = "2px solid green";
+
+        focusError.textContent = "";
+
+        focusInput.style.border = "2px solid green";
+
     }
 
 });
 
 
-    
-</script>
 
-<script>
-    
-function submitForm() {
+function submitBasicForm() {
 
-    let name = document.getElementById("name").value;
-    let email = document.getElementById("email").value;
-    let password = document.getElementById("password").value;
+    let name = document.getElementById("basicName").value;
+
+    let email = document.getElementById("basicEmail").value;
+
+    let password = document.getElementById("basicPassword").value;
+
+    if (name.trim() === "" || email.trim() === "" || password === "") {
+
+        document.getElementById("basicResult").textContent =
+            "Please fill all fields!";
+
+        return;
+
+    }
 
     console.log("Name: " + name);
+
     console.log("Email: " + email);
-    console.log("Password: " + password);
+
+    document.getElementById("basicResult").textContent =
+        "Form Submitted Successfully!";
 
 }
 
-</script>
 
-<script>
-    
 function updateProfile() {
 
-    let nameInput = document.getElementById("name");
+    let nameInput = document.getElementById("profileName");
 
     nameInput.value = "Muhammad";
 
 }
 
-</script>
 
-<script>
-    
+
+
 let nameInput = document.getElementById("name");
+
 let emailInput = document.getElementById("email");
+
 let passwordInput = document.getElementById("password");
 
 let preview = document.getElementById("preview");
-let message = document.getElementById("message");
+
+let registrationMessage =
+    document.getElementById("registrationMessage");
+
 let summary = document.getElementById("summary");
 
-// Live Name Preview
+
+
 
 nameInput.addEventListener("input", function() {
-    preview.innerHTML = "Your Name: " + nameInput.value;
+
+    preview.textContent = "Your Name: " + nameInput.value;
+
 });
 
-// Focus Events
+
 
 let fields = [nameInput, emailInput, passwordInput];
 
 fields.forEach(function(field) {
 
     field.addEventListener("focus", function() {
+
         field.style.border = "2px solid green";
+
     });
 
     field.addEventListener("blur", function() {
 
         if (field.value.trim() === "") {
+
             field.style.border = "2px solid red";
+
         } else {
+
             field.style.border = "2px solid green";
+
         }
 
     });
 
 });
 
-// Submit Form
 
-function submitForm() {
+
+
+function submitRegistration() {
 
     let name = nameInput.value.trim();
+
     let email = emailInput.value.trim();
+
     let password = passwordInput.value;
 
     if (name === "" || email === "" || password === "") {
-        message.innerHTML = "Please fill all fields!";
+
+        registrationMessage.textContent =
+            "Please fill all fields!";
+
         return;
+
     }
 
-    message.innerHTML = "Registration Successful!";
+    registrationMessage.textContent =
+        "Registration Successful!";
 
     summary.innerHTML =
         "Name: " + name + "<br>" +
@@ -274,109 +768,154 @@ function submitForm() {
 
 }
 
-// Reset Form
 
-function resetForm() {
+
+
+function resetRegistration() {
 
     nameInput.value = "";
+
     emailInput.value = "";
+
     passwordInput.value = "";
 
-    preview.innerHTML = "";
-    message.innerHTML = "";
-    summary.innerHTML = "";
+    preview.textContent = "";
+
+    registrationMessage.textContent = "";
+
+    summary.textContent = "";
 
     fields.forEach(function(field) {
+
         field.style.border = "";
+
     });
 
 }
 
-</script>
-    
-    <script>
+
+
 
 let paragraph = document.getElementById("myPara");
-let button = document.getElementById("myButton");
 
-button.addEventListener("click", function() {
+let updateButton = document.getElementById("myButton");
+
+updateButton.addEventListener("click", function() {
+
     let oldText = paragraph.textContent;
 
     console.log("Old Text: " + oldText);
 
-    paragraph.textContent = "This is the updated paragraph!";
+    paragraph.textContent =
+        "This is the updated paragraph!";
+
 });
-        
-    </script>
 
-<script>
-    
-let paragraphs = document.getElementsByTagName("p");
 
-console.log("Total Paragraphs: " + paragraphs.length);
 
-for (let i = 0; i < paragraphs.length; i++) {
-    console.log(paragraphs[i].textContent);
+
+function readParagraphs() {
+
+    let paragraphs = document.getElementsByTagName("p");
+
+    console.log("Total Paragraphs: " + paragraphs.length);
+
+    let result = "";
+
+    for (let i = 0; i < paragraphs.length; i++) {
+
+        result += paragraphs[i].textContent + "<br>";
+
+    }
+
+    document.getElementById("para2").textContent =
+        "This paragraph has been updated!";
+
+    document.getElementById("paragraphResult").innerHTML =
+        result;
+
 }
 
-let specificPara = document.getElementById("para2");
 
-specificPara.textContent = "This paragraph has been updated!";
 
-</script>
 
-<script>
+function readHeading() {
 
-let heading = document.getElementById("heading");
+    let heading = document.getElementById("heading");
 
-console.log("Heading Text: " + heading.textContent);
+    console.log("Heading Text: " + heading.textContent);
 
-let paragraphs = document.getElementsByTagName("p");
+    let paragraphs = heading.parentElement.getElementsByTagName("p");
 
-console.log("Number of Paragraphs: " + paragraphs.length);
+    let result = "Heading: " + heading.textContent + "<br>";
 
-for (let i = 0; i < paragraphs.length; i++) {
-    console.log("Paragraph " + (i + 1) + ": " + paragraphs[i].textContent);
+    result += "Number of Paragraphs: " + paragraphs.length + "<br>";
+
+    for (let i = 0; i < paragraphs.length; i++) {
+
+        result += "Paragraph " + (i + 1) + ": " +
+            paragraphs[i].textContent + "<br>";
+
+    }
+
+    document.getElementById("headingResult").innerHTML = result;
+
 }
 
-    
-</script>
 
 
-<script>
-    
-let parent = document.getElementById("parent");
 
-let children = parent.children;
+function readChildren() {
 
-console.log("Total Children: " + children.length);
+    let parent = document.getElementById("parent");
 
-for (let i = 0; i < children.length; i++) {
-    console.log("Child " + (i + 1) + ": " + children[i].textContent);
+    let children = parent.children;
+
+    let result = "Total Children: " + children.length + "<br>";
+
+    for (let i = 0; i < children.length; i++) {
+
+        result += "Child " + (i + 1) + ": " +
+            children[i].textContent + "<br>";
+
+    }
+
+    document.getElementById("childrenResult").innerHTML = result;
+
 }
 
-</script>
 
 
-<script>
-  
-let item = document.getElementById("item2");
 
-let previous = item.previousElementSibling;
-let next = item.nextElementSibling;
+function readSiblings() {
 
-if (previous !== null) {
-    console.log("Previous Sibling: " + previous.textContent);
+    let item = document.getElementById("item2");
+
+    let previous = item.previousElementSibling;
+
+    let next = item.nextElementSibling;
+
+    let result = "";
+
+    if (previous !== null) {
+
+        result += "Previous Sibling: " +
+            previous.textContent + "<br>";
+
+    }
+
+    if (next !== null) {
+
+        result += "Next Sibling: " +
+            next.textContent;
+
+    }
+
+    document.getElementById("siblingResult").innerHTML = result;
+
 }
 
-if (next !== null) {
-    console.log("Next Sibling: " + next.textContent);
-}
-  
-</script>
 
- <script>
-     
 let questions = document.querySelectorAll(".question");
 
 questions.forEach(function(question) {
@@ -384,148 +923,181 @@ questions.forEach(function(question) {
     question.addEventListener("click", function() {
 
         let parent = question.parentElement;
+
         let answer = question.nextElementSibling;
 
         if (answer.style.display === "block") {
+
             answer.style.display = "none";
+
         } else {
+
             answer.style.display = "block";
+
         }
 
         console.log("FAQ Parent:", parent);
+
         console.log("Question:", question.textContent);
+
         console.log("Answer:", answer.textContent);
 
     });
 
 });
 
- </script>   
 
 
-<script>
-    
-let paragraph = document.getElementById("myPara");
+function readParent() {
 
-let parent = paragraph.parentElement;
+    let paragraph = document.getElementById("parentParagraph");
 
-let grandparent = parent.parentElement;
+    let parent = paragraph.parentElement;
 
-console.log("Parent Element:", parent);
-console.log("Grandparent Element:", grandparent);
+    let grandparent = parent.parentElement;
 
-</script>
+    console.log("Parent Element:", parent);
 
-<script>
-    
-let button = document.getElementById("buyButton");
+    console.log("Grandparent Element:", grandparent);
 
-button.addEventListener("click", function() {
+    document.getElementById("parentResult").innerHTML =
+        "Parent: " + parent.firstChild.textContent.trim() +
+        "<br>Grandparent: " +
+        grandparent.firstChild.textContent.trim();
 
-    let productCard = button.parentElement;
+}
+
+
+
+
+let buyButton = document.getElementById("buyButton");
+
+buyButton.addEventListener("click", function() {
+
+    let productCard = buyButton.parentElement;
 
     let title = productCard.querySelector(".title").textContent;
 
     let price = productCard.querySelector(".price").textContent;
 
-    document.getElementById("result").innerHTML =
+    document.getElementById("buyResult").innerHTML =
         "Product: " + title + "<br>Price: " + price;
 
 });
 
-</script>
 
 
-<script>
-    
-let list = document.getElementById("myList");
 
-console.log("First Child:", list.firstChild);
+function readList() {
 
-console.log("Last Child:", list.lastChild);
+    let list = document.getElementById("myList");
 
-console.log("All Child Nodes:", list.childNodes);
+    console.log("First Child:", list.firstChild);
 
-console.log("First Element Child:", list.firstElementChild);
+    console.log("Last Child:", list.lastChild);
 
-console.log("Last Element Child:", list.lastElementChild);
+    console.log("All Child Nodes:", list.childNodes);
 
-console.log("Total Child Nodes:", list.childNodes.length);
+    console.log("First Element Child:", list.firstElementChild);
 
-</script>
+    console.log("Last Element Child:", list.lastElementChild);
 
+    console.log("Total Child Nodes:", list.childNodes.length);
 
-<script>
-    
-let selectedItem = document.getElementById("item2");
-
-selectedItem.style.backgroundColor = "green";
-
-let previous = selectedItem.previousElementSibling;
-
-let next = selectedItem.nextElementSibling;
-
-console.log("Previous Sibling:", previous);
-
-console.log("Next Sibling:", next);
-
-let siblings = selectedItem.parentElement.children;
-
-for (let i = 0; i < siblings.length; i++) {
-
-    if (siblings[i] !== selectedItem) {
-        console.log("Sibling:", siblings[i].textContent);
-    }
+    document.getElementById("listResult").innerHTML =
+        "First Element: " + list.firstElementChild.textContent +
+        "<br>Last Element: " + list.lastElementChild.textContent +
+        "<br>Total Child Nodes: " + list.childNodes.length;
 
 }
 
-</script>
 
 
-<script>
-    
-let parent = document.getElementById("parent");
 
-let child = document.getElementById("child");
+function showSelectedSiblings() {
 
-let sibling = document.getElementById("sibling");
+    let selectedItem = document.getElementById("selectedItem");
 
-console.log("Parent:", parent.textContent);
+    selectedItem.style.backgroundColor = "green";
 
-console.log("Child:", child.textContent);
+    let previous = selectedItem.previousElementSibling;
 
-console.log("Sibling:", sibling.textContent);
+    let next = selectedItem.nextElementSibling;
+
+    console.log("Previous Sibling:", previous);
+
+    console.log("Next Sibling:", next);
+
+    let siblings = selectedItem.parentElement.children;
+
+    let result = "";
+
+    for (let i = 0; i < siblings.length; i++) {
+
+        if (siblings[i] !== selectedItem) {
+
+            console.log("Sibling:", siblings[i].textContent);
+
+            result += siblings[i].textContent + "<br>";
+
+        }
+
+    }
+
+    document.getElementById("selectedResult").innerHTML =
+        "Other Siblings:<br>" + result;
+
+}
 
 
-child.textContent = "Updated Child Element";
 
-sibling.textContent = "Updated Sibling Element";
+function updateStructure() {
 
-parent.style.backgroundColor = "lightblue";
+    let parent = document.getElementById("structureParent");
+
+    let child = document.getElementById("structureChild");
+
+    let sibling = document.getElementById("structureSibling");
+
+    console.log("Parent:", parent.textContent);
+
+    console.log("Child:", child.textContent);
+
+    console.log("Sibling:", sibling.textContent);
+
+    child.textContent = "Updated Child Element";
+
+    sibling.textContent = "Updated Sibling Element";
+
+    parent.style.backgroundColor = "lightblue";
+
+    parent.style.color = "black";
+
+}
 
 
-</script>
 
 
-<script>
-    
 let cart = [];
 
-let buttons = document.querySelectorAll(".addToCart");
+let cartButtons = document.querySelectorAll(".addToCart");
 
-buttons.forEach(function(button) {
+cartButtons.forEach(function(button) {
 
     button.addEventListener("click", function() {
 
-        // Finding Parent
+        
+
         let productCard = button.parentElement;
 
-        // Finding Children
+        
+
         let name = productCard.querySelector(".productName").textContent;
 
         let price = productCard.querySelector(".productPrice").textContent;
 
-        // Finding Siblings
+        
+
         let siblings = productCard.parentElement.children;
 
         console.log("Product Card:", productCard);
@@ -536,20 +1108,25 @@ buttons.forEach(function(button) {
 
         console.log("Product Siblings:", siblings);
 
-        // Add Product to Cart
+        
+
         cart.push({
+
             name: name,
+
             price: price
+
         });
 
-        // Display Cart Summary
-        let summary = "Cart Summary:<br>";
+    
+
+        let summaryText = "Cart Summary:<br>";
 
         let total = 0;
 
         for (let i = 0; i < cart.length; i++) {
 
-            summary += cart[i].name + " - " +
+            summaryText += cart[i].name + " - " +
                 cart[i].price + "<br>";
 
             total += Number(
@@ -558,17 +1135,19 @@ buttons.forEach(function(button) {
 
         }
 
-        summary += "<br>Total: Rs. " + total;
+        summaryText += "<br>Total: Rs. " + total;
 
         document.getElementById("cartSummary").innerHTML =
-            summary;
+            summaryText;
 
     });
 
 });
 
-</script>
 
+
+
+</script>
 
 </body>
 </html>
